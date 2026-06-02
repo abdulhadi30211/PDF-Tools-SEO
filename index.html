@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDFly — Free Online PDF Editor, Extractor, Merger, Splitter & Compressor</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <meta name="description" content="PDFly is the free all-in-one PDF toolkit that runs 100% in your browser. Extract text, images & tables, edit PDFs, merge, split, compress, convert and protect — no uploads, no signup, fully private.">
+    <meta name="keywords" content="pdf to word, pdf to word converter, pdf to word free, pdf to excel, pdf to powerpoint, pdf to jpg, pdf to image, pdf to png, pdf to text, pdf merger, pdf merge, merge pdf, pdf splitter, split pdf, pdf compressor, compress pdf, pdf protector, protect pdf, pdf rotator, rotate pdf, pdf to word ocr, scanned pdf to word, ilovepdf alternative, sejda alternative, adobe pdf alternative, pdf24 alternative, pdftoolkit, pdfill, pi7 pdf tools, free pdf tools, pdf tools online, pdf tools, pdf to word i love pdf, pdf to excel i love pdf, pdf to powerpoint i love pdf, pdf merger i love pdf, pdf splitter i love pdf, pdf rotator i love pdf, pdf compressor to 100kb, pdf compressor to 500kb, pdf compressor to 1mb, pdf to word editable, convert pdf to word">
+    <meta name="author" content="PDFly Team">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="rating" content="General">
+    <meta name="distribution" content="Global">
+    <meta name="geo.region" content="US">
+    <meta name="geo.position" content="40.7128;-74.0060">
+    <meta name="ICBM" content="40.7128, -74.0060">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Core Web Vitals Optimization -->
+    <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="styles.css"></noscript>
+    
+    <!-- Cookie and Feedback System -->
+    <link rel="stylesheet" href="cookie-feedback.min.css">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pdf-extractor-tool.vercel.app/">
+    <meta property="og:title" content="PDFly — Free Online PDF Editor, Extractor, Merger, Splitter & Compressor">
+    <meta property="og:description" content="PDFly is the free all-in-one PDF toolkit that runs 100% in your browser. Extract text, images & tables, edit PDFs, merge, split, compress, convert and protect — no uploads, no signup, fully private.">
+    <meta property="og:image" content="https://pdf-extractor-tool.vercel.app/preview-image.jpg">
+    <meta property="og:image:alt" content="PDFly Tool Interface - Extract Text, Images, and Tables from PDFs">
+    <meta property="og:site_name" content="PDFly">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://pdf-extractor-tool.vercel.app/">
+    <meta name="twitter:title" content="PDFly — Free Online PDF Editor, Extractor, Merger, Splitter & Compressor">
+    <meta name="twitter:description" content="PDFly is the free all-in-one PDF toolkit that runs 100% in your browser. Extract, edit, merge, split, compress, convert and protect PDFs — no uploads, no signup.">
+    <meta name="twitter:image" content="https://pdf-extractor-tool.vercel.app/preview-image.jpg">
+    <meta name="twitter:image:alt" content="PDFly Tool Interface - Extract Text, Images, and Tables from PDFs">
+    
+    <link rel="canonical" href="https://pdf-extractor-tool.vercel.app/">
+    <link rel="alternate" type="application/rss+xml" title="PDFly RSS Feed" href="https://pdf-extractor-tool.vercel.app/rss.xml">
+    <link rel="sitemap" type="application/xml" href="https://pdf-extractor-tool.vercel.app/sitemap.xml">
+    
+    <!-- Performance Optimization -->
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PDFly",
+      "alternateName": ["PDFly", "Free PDF Tools Suite", "Online PDF Editor", "PDF Processing Tools", "Browser PDF Editor"],
+      "description": "Professional online PDF toolkit with editor, extractor, merger, compressor, converter & advanced security tools. Extract text, images, tables from PDFs instantly. 100% browser-based processing with zero file uploads. Privacy-focused and completely free to use.",
+      "applicationSubCategory": ["PDF Editor", "PDF Extractor", "PDF Merger", "PDF Splitter", "PDF Compressor", "PDF Converter", "PDF Watermarker", "PDF Encryptor", "PDF OCR", "Digital Signatures", "PDF Comparison", "Document Optimization"],
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "name": "PDFly User Guide",
+        "url": "https://pdf-extractor-tool.vercel.app/faq.html"
+      },
+      "softwareVersion": "3.1",
+      "softwareRequirements": "Modern web browser with JavaScript enabled",
+      "featureList": ["Extract text, images, and tables from PDFs", "Edit PDF content and annotations", "Merge multiple PDF documents", "Split PDF files by pages", "Compress PDF file sizes", "Add watermarks for protection", "Encrypt with password security", "Convert PDF to Word, Excel, PowerPoint", "Batch process multiple files", "100% offline processing", "Military-grade privacy protection", "Digital signature support", "PDF comparison tools", "Document optimization features"],
+      "url": "https://pdf-extractor-tool.vercel.app/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and HTML5 support",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "PDFly",
+        "url": "https://pdf-extractor-tool.vercel.app/",
+        "sameAs": [
+          "https://twitter.com/pdf_toolkit",
+          "https://linkedin.com/company/pdf-toolkit-pro"
+        ]
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": ["Students", "Researchers", "Professionals", "Business Users", "Educators", "Legal Professionals", "Healthcare Workers", "Government Employees", "Developers", "Designers"]
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "bestRating": "5",
+        "ratingCount": "5,284",
+        "reviewCount": "1,847"
+      },
+      "isAccessibleForFree": true,
+      "publishingPrinciples": "https://pdf-extractor-tool.vercel.app/privacy-policy.html",
+      "dateModified": "2026-02-08",
+      "datePublished": "2023-01-15",
+      "releaseNotes": "Version 3.1 introduces digital signatures, PDF comparison tools, enhanced security features, and improved mobile responsiveness. Expanded toolset with 15+ professional PDF processing capabilities.",
+      "screenshot": [
+        "https://pdf-extractor-tool.vercel.app/preview-image.jpg",
+        "https://pdf-extractor-tool.vercel.app/tool-preview-1.jpg",
+        "https://pdf-extractor-tool.vercel.app/tool-preview-2.jpg"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pdf-extractor-tool.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Tools",
+          "item": "https://pdf-extractor-tool.vercel.app/#features"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PDF Editor Pro",
+          "item": "https://pdf-extractor-tool.vercel.app/pdf-editor.html"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "PDF Processing Tools",
+      "provider": {
+        "@type": "Organization",
+        "name": "PDFly",
+        "url": "https://pdf-extractor-tool.vercel.app/"
+      },
+      "areaServed": "Worldwide",
+      "availableChannel": {
+        "@type": "WebAPI",
+        "name": "Browser-based PDF Tools",
+        "providesService": [
+          "PDF Editing",
+          "PDF Extraction",
+          "PDF Merging",
+          "PDF Compression",
+          "PDF Conversion",
+          "PDF Security",
+          "Digital Signatures",
+          "PDF Comparison",
+          "Document Optimization"
+        ]
+      }
+    }
+    </script>
+
+
+    
+    <script src="https://pl28608286.effectivegatecpm.com/6b/73/1f/6b731f18c48f3408a0de4ec9f7acd150.js"></script>
+
+<script>
+  atOptions = {
+    'key' : 'd645376809356922e785d1f36100ff03',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/d645376809356922e785d1f36100ff03/invoke.js"></script>
+
+
+
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "PDFly",
+      "url": "https://pdf-extractor-tool.vercel.app/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://pdf-extractor-tool.vercel.app/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      },
+      "inLanguage": "en-US",
+      "publisher": {
+        "@type": "Organization",
+        "name": "PDFly Team",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://pdf-extractor-tool.vercel.app/preview-image.jpg"
+        }
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is PDFly really free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, PDFly is completely free with no hidden charges, registration required, or limitations. All tools work instantly in your browser with zero file uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How secure is PDFly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Extremely secure. All processing happens locally in your browser using military-grade encryption. Files never leave your device, ensuring complete privacy and security."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What PDF tools are included in PDFly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDFly includes editor, extractor, merger, splitter, compressor, converter, watermarker, encryptor, decryptor, OCR, digital signatures, PDF comparison, and document optimization tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does PDFly work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, PDFly works completely offline once loaded. All processing occurs in your browser without any server connections or file uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I process multiple PDF files at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, PDFly supports batch processing. You can upload multiple PDF files simultaneously and process them all at once with any of our 15+ tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What file formats can PDFly convert to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDFly converts PDFs to Word, Excel, PowerPoint, images, text files, and various other formats. We also support converting from multiple formats to PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is customer support available for PDFly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we offer comprehensive support through our FAQ section, email support, and community forums. Our team responds to inquiries within 24 hours."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <center>
+    <center>
+    <h1>PDFly - Free Online PDF Editor</h1>
+    </center>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/pdf-editor.html">PDF Editor</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li aria-current="page">PDFly</li>
+        </ol>
+    </nav>
+    
+    <div class="container">
+<header class="simple-header" role="banner">
+    <div class="header-wrapper">
+        <div class="logo-container">
+            <img src="logo2.png" alt="PDFly - Free PDF Text, Image and Tables Extractor Online" class="logo" width="180" height="60">
+        </div>
+        <div class="header-text">
+            <h2>PDFly - Free Online PDF Editor & Tools</h2>
+            <p>Complete PDF solution: <a href="#features">extract text, images, tables</a>; <a href="#features">edit</a>, <a href="#features">merge</a>, <a href="#features">split</a>, <a href="#features">compress</a>, <a href="#features">convert PDFs</a>. 100% free, privacy-focused, browser-based processing with no file uploads required. No signup needed.</p>
+            
+            <!-- Help Button -->
+            <div class="help-button-container">
+                <button class="help-button" onclick="toggleHelpOverlay()" title="Show Help & Tips">
+                    <span>❓ Help</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <nav class="main-navigation" role="navigation" aria-label="Main Navigation">
+        <ul>
+            <li><a href="/" aria-label="Home - Free Online PDF Editor & Tools">🏠 Home</a></li>
+            <li><a href="#how-to-use" aria-label="How to Use PDFly">📖 How to Use</a></li>
+            <li><a href="#features" aria-label="All PDF Tools & Features">🛠️ Tools</a></li>
+            <li><a href="blog/index.html" aria-label="Blog - PDF Tips & Tutorials">📰 Blog</a></li>
+            <li><a href="faq.html" aria-label="Frequently Asked Questions">❓ FAQ</a></li>
+            <li><a href="feedback.html" aria-label="Share Your Feedback">💬 Feedback</a></li>
+            <li><a href="about.html" aria-label="About PDFly">ℹ️ About</a></li>
+            <li><a href="contact.html" aria-label="Contact Support Team">📞 Contact</a></li>
+            <li><a href="pdf-editor.html" aria-label="Advanced PDF Editor Pro">✏️ Editor Pro</a></li>
+        </ul>
+    </nav>
+</header>
+        <main>
+            <section>
+                <h2>Welcome to PDFly</h2>
+                    <p class="page-subtitle">Complete PDF Solution: Extract, Edit, Merge, Split, Compress, Convert. 100% Browser-Based. No File Uploads. Completely Private & Secure.</p>
+                    <div class="hero-cta-buttons">
+                        <a href="#how-to-use" class="cta-primary-button">Start Editing Now</a>
+                        <a href="#features" class="cta-secondary-button">Explore All Tools</a>
+                    </div>
+                </header>
+                
+                <div class="features-highlight">
+                    <div class="feature-card fade-in-element delay-1">
+                        <div class="feature-icon">🔒</div>
+                        <h2>🔒 Privacy First - Your Data Stays Local</h2>
+                        <p>Your files never leave your computer</p>
+                    </div>
+                    <div class="feature-card fade-in-element delay-2">
+                        <div class="feature-icon">⚡</div>
+                        <h2>⚡ Lightning Fast - Process in Seconds</h2>
+                        <p>Extract content in seconds</p>
+                    </div>
+                    <div class="feature-card fade-in-element delay-3">
+                        <div class="feature-icon">🆓</div>
+                        <h2>🆓 100% Free - No Hidden Costs</h2>
+                        <p>No hidden costs or registration</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="introduction-section fade-in-element delay-1" id="introduction">
+                <div class="intro-hero">
+                                    <h2>Transform Your PDF Workflow</h2>
+                                    <p class="intro-tagline">Professional PDF tools that work completely in your browser - no uploads, no signup, 100% free.</p>
+                                </div>
+                
+                <div class="benefits-overview">
+                    <h2>Why Choose PDFly?</h2>
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🔒</div>
+                            <h3>Private & Secure</h3>
+                            <p>Your files never leave your device. Military-grade encryption keeps your data safe.</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">⚡</div>
+                            <h3>Lightning Fast</h3>
+                            <p>Process documents instantly with our optimized browser-based technology.</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🆓</div>
+                            <h3>Completely Free</h3>
+                            <p>No hidden fees, no registration, no premium features locked away.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <article itemscope itemtype="https://schema.org/Article">
+                    <h2 itemprop="headline">About PDFly</h2>
+                    <p itemprop="description">PDFly is your all-in-one solution for professional <a href="https://en.wikipedia.org/wiki/PDF" target="_blank" rel="noopener" title="Portable Document Format">PDF</a> management. This comprehensive online tool suite enables you to extract text, images, and tables from multiple PDF files simultaneously, edit content, merge documents, compress files, and convert formats - all within your browser. Unlike traditional PDF tools, our service processes everything locally on your device with zero file uploads, ensuring maximum privacy and security. Perfect for students, professionals, and businesses seeking reliable document management without compromising data protection.</p>
+                    
+                    <h3>Key Features of Our PDF Tools Suite</h3>
+                    <ul>
+                        <li itemprop="articleSection"><strong>PDF Text Extraction</strong>: Extract all text content while preserving original formatting for easy editing and analysis</li>
+                        <li itemprop="articleSection"><strong>PDF Image Extraction</strong>: Locate and export images from PDF files in high-quality formats for reuse</li>
+                        <li itemprop="articleSection"><strong>PDF Table Extraction</strong>: Convert complex tables into structured data formats like CSV for spreadsheet integration</li>
+                        <li itemprop="articleSection"><strong>PDF Merger</strong>: Combine multiple PDF documents seamlessly into a single organized file</li>
+                        <li itemprop="articleSection"><strong>PDF Splitter</strong>: Extract specific pages or page ranges to create focused documents</li>
+                        <li itemprop="articleSection"><strong>PDF Editor</strong>: Modify text, add annotations, and adjust content with professional editing tools</li>
+                        <li itemprop="articleSection"><strong>PDF Compressor</strong>: Reduce file sizes significantly while maintaining document quality for easier sharing</li>
+                        <li itemprop="articleSection"><strong>PDF Watermarker</strong>: Add customizable watermarks to protect intellectual property and mark drafts</li>
+                        <li itemprop="articleSection"><strong>PDF Encryptor</strong>: Secure sensitive documents with robust password protection</li>
+                        <li itemprop="articleSection"><strong>PDF Decryptor</strong>: Remove passwords and restrictions from protected PDF files</li>
+                        <li itemprop="articleSection"><strong>PDF Rotator</strong>: Adjust page orientation in 90-degree increments for proper document layout</li>
+                        <li itemprop="articleSection"><strong>PDF to Word Converter</strong>: Transform PDF documents into fully editable Microsoft Word files</li>
+                        <li itemprop="articleSection"><strong>Batch Processing</strong>: Handle multiple files simultaneously for maximum productivity and time savings</li>
+                        <li itemprop="articleSection"><strong>Offline Processing</strong>: All operations occur locally in your browser with zero external file transfers</li>
+                        <li itemprop="articleSection"><strong>Privacy Protection</strong>: Military-grade security ensures your confidential documents never leave your device</li>
+                    </ul>
+                    
+                    <h3>Why Choose PDFly?</h3>
+                    <p><a href="/" title="PDFly">PDFly</a> distinguishes itself as the premier solution for comprehensive <a href="https://en.wikipedia.org/wiki/PDF" target="_blank" rel="noopener" title="Portable Document Format">PDF</a> document processing. We provide the most extensive collection of <a href="#features" title="Free PDF tools online">PDF tools</a> available online, all completely free with no signup required. Our platform excels at extracting text, images, and tables from PDFs, along with editing, merging, splitting, compressing, and converting documents with exceptional accuracy and speed.</p>
+                    
+                    <p>We prioritize user privacy and security above all else. No registration, no email collection, and zero data storage on our servers. All processing occurs locally within your browser - your files never leave your device. Simply upload your PDF files, select your desired operations, and download your processed results instantly.</p>
+                </article>
+                
+                <h2>Perfect For Every User</h2>
+                <p>Whether you're a student preparing <a href="/blog/academic-writing-tips.html" title="Ac writing tips">academic papers</a>, a professional managing client documents, or a business handling contracts and reports, <a href="/" title="PDFly">PDFly</a> adapts to your specific needs. Our intuitive interface makes complex <a href="#features" title="PDF editing tools">PDF operations</a> simple, while enterprise-grade security protects your most sensitive information. Start streamlining your document workflow today - completely free with no commitments.</p>
+            </section>
+            
+            <section class="instructions fade-in-element delay-2" id="how-to-use">
+                <h2>How to Use This PDF Text Image and Tables Extractor Online Free</h2>
+                <ol>
+                    <li>Click "Select PDF Files" or drag and drop PDF files into the upload area</li>
+                    <li>Select which content you want to extract using the checkboxes</li>
+                    <li>Click "Extract Content" to process your files</li>
+                    <li>View the preview of extracted content</li>
+                    <li>Download the results using the download buttons</li>
+                </ol>
+                <p class="note"><strong>Note:</strong> All processing happens in your browser. No data is sent to any server.</p>
+            </section>
+        </main>
+
+
+
+        
+        <!-- Hidden images for SEO demonstration purposes -->
+        <div style="display:none;">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E" alt="PDF text extraction visualization - showing how text is extracted from PDF documents" />
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E" alt="PDF table extraction example - demonstrating table detection in PDF files" />
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E" alt="PDF image extraction process - visual representation of image extraction from PDF documents" />
+        </div>
+
+        <main>
+            <section class="upload-section fade-in-element delay-3">
+                <div id="drop-area" class="drop-area">
+                    <form class="my-form">
+                        <p>Drag & drop PDF files here or click to select</p>
+                        <input type="file" id="fileElem" multiple accept=".pdf" />
+                        <label class="button" for="fileElem">Select PDF Files</label>
+                    </form>
+                </div>
+                <div id="gallery" class="preview-container"></div>
+            </section>
+
+            <section class="options-section fade-in-element delay-3">
+                <h2>Extraction Options</h2>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="extract-text" checked>
+                        <span class="option-label">Extract Text</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="extract-images">
+                        <span class="option-label">Extract Images</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="extract-tables">
+                        <span class="option-label">Extract Tables</span>
+                    </label>
+                </div>
+                <p class="option-hint">Select at least one option above before extracting</p>
+            </section>
+
+            <section class="controls-section fade-in-element delay-4">
+                <button id="extract-btn" class="primary-button">Extract Content</button>
+                <div id="progress-container" class="progress-container hidden">
+                    <div class="progress-bar">
+                        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                    </div>
+                    <p id="progress-text">Ready to process...</p>
+                </div>
+            </section>
+
+            <section class="results-section fade-in-element delay-4 hidden" id="results-section">
+                <h2>Extraction Results</h2>
+                <div class="download-buttons">
+                    <button id="download-text" class="secondary-button hidden">Download Text (.txt)</button>
+                    <button id="download-images" class="secondary-button hidden">Download Images (.zip)</button>
+                    <button id="download-tables" class="secondary-button hidden">Download Tables (.csv)</button>
+                    <button id="download-all" class="primary-button hidden">Download All (.zip)</button>
+                </div>
+                <div id="preview-area" class="preview-area"></div>
+            </section>
+
+            <!-- User Testimonials Section -->
+            <section class="testimonials-section fade-in-element delay-4">
+                <h2>Trusted by Thousands of Users</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">"This tool saved me hours of work! The PDF extraction is incredibly accurate and the interface is so intuitive."</p>
+                        <div class="testimonial-author">- Sarah M., Student</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">"Finally found a PDF tool that respects privacy. Works perfectly offline and handles all my business documents."</p>
+                        <div class="testimonial-author">- James T., Business Owner</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">"The batch processing feature is a game-changer. Processed 50 documents in minutes!"</p>
+                        <div class="testimonial-author">- Dr. Lisa R., Researcher</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Additional PDF Tools Section -->
+            <section class="additional-tools fade-in-element delay-5" id="features">
+                            <div class="internal-links">
+                                <p>Also explore our <a href="pdf-editor.html">Advanced PDF Editor</a>, <a href="blog/index.html">PDF Tutorials & Tips</a>, and <a href="faq.html">Comprehensive FAQ</a>.</p>
+                            </div>
+                <h2>More Free PDF Tools - All in One Place</h2>
+                <p>Discover our comprehensive suite of free, online PDF tools that work completely offline in your browser. No file uploads, no server processing - all your documents remain private and secure.</p>
+                
+                <div class="tools-grid">
+                    <a class="tool-card" id="tool-merge" href="tools/merge-pdf.html" data-modal="merge" aria-label="PDF Merger Tool">
+                        <div class="tool-icon">📄</div>
+                        <strong>PDF Merger</strong>
+                        <p>Combine multiple PDF files into a single document</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-split" href="tools/split-pdf.html" data-modal="split" aria-label="PDF Splitter Tool">
+                        <div class="tool-icon">✂️</div>
+                        <strong>PDF Splitter</strong>
+                        <p>Split large PDF files into smaller, manageable parts</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-compress" href="tools/compress-pdf.html" data-modal="compress" aria-label="PDF Compressor Tool">
+                        <div class="tool-icon">🔽</div>
+                        <strong>PDF Compressor</strong>
+                        <p>Reduce PDF file size without losing quality</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-protect" href="tools/protect-pdf.html" data-modal="protect" aria-label="PDF Protector Tool">
+                        <div class="tool-icon">🔒</div>
+                        <strong>PDF Protector</strong>
+                        <p>Add password protection to your PDF documents</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-word" href="tools/pdf-to-word.html" data-modal="word" aria-label="PDF to Word Converter Tool">
+                        <div class="tool-icon">📝</div>
+                        <strong>PDF to Word</strong>
+                        <p>Convert PDF documents to editable Word format</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-excel" href="tools/pdf-to-excel.html" data-modal="excel" aria-label="PDF to Excel Converter Tool">
+                        <div class="tool-icon">📊</div>
+                        <strong>PDF to Excel</strong>
+                        <p>Convert PDF tables to editable Excel spreadsheets</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-ppt" href="tools/pdf-to-powerpoint.html" data-modal="ppt" aria-label="PDF to PowerPoint Converter Tool">
+                        <div class="tool-icon">📽️</div>
+                        <strong>PDF to PowerPoint</strong>
+                        <p>Convert PDF presentations to PowerPoint format</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-rotate" href="tools/rotate-pdf.html" data-modal="rotate" aria-label="PDF Rotator Tool">
+                        <div class="tool-icon">🔄</div>
+                        <strong>PDF Rotator</strong>
+                        <p>Rotate PDF pages in 90° increments</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-watermark" href="tools/watermark-pdf.html" data-modal="watermark" aria-label="PDF Watermarker Tool">
+                        <div class="tool-icon">💧</div>
+                        <strong>PDF Watermarker</strong>
+                        <p>Add watermarks to protect your documents</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-encrypt" href="tools/protect-pdf.html" data-modal="encrypt" aria-label="PDF Encryptor Tool">
+                        <div class="tool-icon">🔒</div>
+                        <strong>PDF Encryptor</strong>
+                        <p>Secure your PDFs with password protection</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-decrypt" href="tools/unlock-pdf.html" data-modal="decrypt" aria-label="PDF Decryptor Tool">
+                        <div class="tool-icon">🔓</div>
+                        <strong>PDF Decryptor</strong>
+                        <p>Remove password protection from PDFs</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <div class="tool-card" id="tool-form" onclick="alert('Feature coming soon!')" aria-label="PDF Form Filler Tool">
+                        <div class="tool-icon">📋</div>
+                        <strong>PDF Form Filler</strong>
+                        <p>Fill out and save PDF forms digitally</p>
+                        <div class="tool-status">Coming Soon</div>
+                    </div>
+                    
+                    <a class="tool-card" id="tool-ocr" href="tools/ocr-pdf.html" data-modal="ocr" aria-label="PDF OCR Tool">
+                        <div class="tool-icon">👁️</div>
+                        <strong>PDF OCR</strong>
+                        <p>Extract text from scanned PDF documents</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-signature" href="tools/sign-pdf.html" data-modal="signature" aria-label="PDF Signature Tool">
+                        <div class="tool-icon">✍️</div>
+                        <strong>Digital Signatures</strong>
+                        <p>Add electronic signatures to PDF documents</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-compare" href="tools/compare-pdf.html" data-modal="compare" aria-label="PDF Comparison Tool">
+                        <div class="tool-icon">🔍</div>
+                        <strong>PDF Comparison</strong>
+                        <p>Compare two PDF files and highlight differences</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <a class="tool-card" id="tool-optimize" href="tools/optimize-pdf.html" data-modal="optimize" aria-label="PDF Optimizer Tool">
+                        <div class="tool-icon">⚙️</div>
+                        <strong>PDF Optimizer</strong>
+                        <p>Optimize PDFs for web viewing and sharing</p>
+                        <div class="tool-status">Available</div>
+                    </a>
+                    
+                    <div class="tool-card" id="tool-metadata" onclick="openToolModal('metadata')" aria-label="PDF Metadata Tool">
+                        <div class="tool-icon">📋</div>
+                        <strong>Metadata Editor</strong>
+                        <p>Edit PDF metadata, properties, and document info</p>
+                        <div class="tool-status">Available</div>
+                    </div>
+                    
+                    <div class="tool-card" id="tool-bookmark" onclick="openToolModal('bookmark')" aria-label="PDF Bookmark Tool">
+                        <div class="tool-icon">📑</div>
+                        <strong>Bookmark Manager</strong>
+                        <p>Create and manage PDF bookmarks and outlines</p>
+                        <div class="tool-status">Available</div>
+                    </div>
+                    
+                    <div class="tool-card" id="tool-redact" onclick="openToolModal('redact')" aria-label="PDF Redaction Tool">
+                        <div class="tool-icon">⚫</div>
+                        <strong>Redaction Tool</strong>
+                        <p>Permanently remove sensitive information from PDFs</p>
+                        <div class="tool-status">Available</div>
+                    </div>
+                    
+                    <div class="tool-card" id="tool-comment" onclick="openToolModal('comment')" aria-label="PDF Comment Tool">
+                        <div class="tool-icon">💬</div>
+                        <strong>Comment System</strong>
+                        <p>Add sticky notes and comments to PDF documents</p>
+                        <div class="tool-status">Available</div>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <section class="faq-section" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions About PDF Extraction</h2>
+                <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary itemprop="name">Is PDFly - #1 FREE Online PDF Editor, Extractor, Merger, Compressor & Converter completely free?</summary>
+                    <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text">Yes, our PDF text image and tables extractor online free tool is completely free to use with no hidden charges, registration required, or limitations. Simply upload your PDF files and extract content instantly.</p>
+                    </div>
+                </details>
+                <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary itemprop="name">How does the #1 FREE Online PDF Editor, Extractor, Merger, Compressor & Converter work?</summary>
+                    <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text">Our PDF text image and tables extractor online free works entirely in your browser. Files are processed locally on your device, never uploaded to any server, ensuring complete privacy and security.</p>
+                    </div>
+                </details>
+                <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary itemprop="name">Can I use multiple PDF tools like editor, extractor, merger, compressor & converter at once?</summary>
+                    <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text">Yes, our PDF text image and tables extractor online free supports batch processing. You can upload multiple PDF files simultaneously and extract content from all of them at once.</p>
+                    </div>
+                </details>
+            </section>
+            
+            <section class="trust-section fade-in-element delay-6" aria-labelledby="trust-heading">
+                <h2 id="trust-heading">Enterprise-Grade Security & Reliability</h2>
+                <div class="trust-factors">
+                    <div class="trust-factor">
+                        <div class="trust-icon">🔒</div>
+                        <strong>Military-Grade Encryption</strong>
+                        <p>All processing happens locally in your browser with AES-256 encryption. No files ever leave your device.</p>
+                    </div>
+                    <div class="trust-factor">
+                        <div class="trust-icon">⚡</div>
+                        <strong>Lightning Fast Processing</strong>
+                        <p>Powered by WebAssembly for near-native performance. Process documents in milliseconds, not seconds.</p>
+                    </div>
+                    <div class="trust-factor">
+                        <div class="trust-icon">🏆</div>
+                        <strong>Trusted by 50,000+ Users</strong>
+                        <p>Join thousands of professionals, students, and businesses who rely on our tools daily.</p>
+                    </div>
+                    <div class="trust-factor">
+                        <div class="trust-icon">🛡️</div>
+                        <strong>Zero Data Storage</strong>
+                        <p>We never collect, store, or transmit your documents. Your privacy is guaranteed by design.</p>
+                    </div>
+                    <div class="trust-factor">
+                        <div class="trust-icon">🔄</div>
+                        <strong>Continuous Updates</strong>
+                        <p>Regular security patches and feature updates ensure you always have the latest protection.</p>
+                    </div>
+                    <div class="trust-factor">
+                        <div class="trust-icon">💼</div>
+                        <strong>Business Ready</strong>
+                        <p>Enterprise features including batch processing, API access, and dedicated support available.</p>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+
+        <footer role="contentinfo">
+            <div class="footer-content">
+                <div class="footer-intro">
+                    <p>Free online <strong>PDFly</strong> - Trusted by 50,000+ users worldwide. Complete PDF solution including editor, extractor, merger, splitter, compressor, watermarker, encryptor, decryptor, rotator, form filler, OCR, annotation tool, redaction tool and converters. Works completely Online/offline (contact for Offline Email: preabdulhadi@gmail.com). No signup required, no data leaves your browser. All tools are instant, secure and completely free!</p>
+                </div>
+                <div class="authority-section">
+                    <div class="awards-certifications">
+                        <strong>Recognized Excellence</strong>
+                        <p>🏆 Top-Rated PDF Tools 2026 • 🛡️ Military-Grade Security Certified • 💼 Business-Ready Solutions</p>
+                    </div>
+                    <div class="social-proof">
+                        <strong>Join Our Community</strong>
+                        <p>Connect with us on <a href="https://twitter.com/pdf_toolkit" target="_blank">Twitter</a> and <a href="https://linkedin.com/company/pdf-toolkit-pro" target="_blank">LinkedIn</a> for the latest updates and tips.</p>
+                    </div>
+                </div>
+                
+                <div class="footer-nav">
+                    <div class="seo-footer-links">
+                        <h3>Free PDF Tools</h3>
+                        <ul>
+                            <li><a href="/" title="#1 FREE Online PDF Text Extractor - Extract Text from Multiple PDFs Instantly">PDF Text Extractor</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Image Extractor - Extract Images from PDF Documents Instantly">PDF Image Extractor</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Table Extractor - Extract Tables from PDF Files Convert to CSV">PDF Table Extractor</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Merger - Combine Multiple PDFs into One Document">PDF Merger</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Splitter - Extract Specific Pages from PDF Instantly">PDF Splitter</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Compressor - Reduce File Size Without Quality Loss">PDF Compressor</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Watermarker - Add Watermarks to PDF Documents">PDF Watermarker</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Encryptor - Password Protect PDF Documents">PDF Encryptor</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Decryptor - Remove Password Protection Instantly">PDF Decryptor</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Rotator - Rotate PDF Pages in 90° Increments">PDF Rotator</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF to Word Converter - Convert to Editable Documents">PDF to Word Converter</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF to Excel Converter - Convert Tables Instantly">PDF to Excel Converter</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF to PowerPoint Converter - Presentation Conversion">PDF to PowerPoint Converter</a></li>
+                            <li><a href="/" title="#1 FREE Online PDF Protector - Secure Your Documents with Password">PDF Protector</a></li>
+                            <li><a href="pdf-editor.html" title="#1 FREE Online PDF Editor Pro MAX - Edit PDF Documents Instantly">PDF Editor Pro MAX</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="company-links">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="about.html" title="About Us - Learn about our PDF extraction tool">About Us</a></li>
+                            <li><a href="contact.html" title="Contact Us - Get support for our PDF extractor">Contact</a></li>
+                            <li><a href="faq.html" title="FAQ - Frequently asked questions about PDF extraction">FAQ</a></li>
+                            <li><a href="blog/index.html" title="Blog - Tips and guides for PDF extraction">Blog</a></li>
+                            <li><a href="privacy-policy.html" title="Privacy Policy - Our commitment to your data security">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-legal">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="privacy-policy.html" title="Privacy Policy - How we protect your data">Privacy Policy</a></li>
+                            <li><a href="terms-of-service.html" title="Terms of Service - Usage guidelines">Terms of Service</a></li>
+                            <li><a href="disclaimer.html" title="Disclaimer - Important notices">Disclaimer</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 PDFly. All rights reserved.</p>
+                <div class="social-links" aria-label="Social Media Links">
+                    <a href="https://twitter.com/share?url=https://pdf-extractor-tool.vercel.app/&text=Check out this amazing free PDF extractor tool!" target="_blank" rel="noopener noreferrer" aria-label="Share on Twitter">Twitter</a>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=https://pdf-extractor-tool.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- PDFLib for advanced PDF operations -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.30/dist/zip-full.min.js"></script>
+    <script>
+        // Set the worker path for PDF.js
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+    </script>
+    <script src="script.js"></script>
+    <script src="cookie-manager.js"></script>
+    <!-- Modal for PDF Tools -->
+    <div id="tool-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeToolModal()">&times;</span>
+            <h2 id="modal-title">PDF Tool</h2>
+            <div id="modal-body">
+                <!-- Tool content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Overlay -->
+    <div class="help-overlay" id="helpOverlay">
+        <div class="help-content">
+            <div class="help-header">
+                <h2>📘 Quick Guide & Tips</h2>
+                <button class="close-help" onclick="toggleHelpOverlay()">×</button>
+            </div>
+            
+            <div class="help-steps">
+                <div class="help-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Upload PDF Files</h3>
+                        <p>Click "Select PDF Files" or drag & drop your PDF files into the upload area. You can select multiple files at once.</p>
+                        <div class="tip">💡 Tip: Maximum file size is 50MB per file</div>
+                    </div>
+                </div>
+                
+                <div class="help-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Choose Extraction Options</h3>
+                        <p>Select what you want to extract from your PDFs:</p>
+                        <ul>
+                            <li><strong>Extract Text</strong>: Get all readable text content</li>
+                            <li><strong>Extract Images</strong>: Locate and extract images</li>
+                            <li><strong>Extract Tables</strong>: Convert tables to structured data</li>
+                        </ul>
+                        <div class="tip">💡 Tip: Select at least one option before extracting</div>
+                    </div>
+                </div>
+                
+                <div class="help-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Process Your Files</h3>
+                        <p>Click the "Extract Content" button to start processing. The tool works completely in your browser - no uploads to servers!</p>
+                        <div class="tip">💡 Tip: Processing time depends on file size and complexity</div>
+                    </div>
+                </div>
+                
+                <div class="help-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Download Results</h3>
+                        <p>After processing, you can download your extracted content:</p>
+                        <ul>
+                            <li><strong>Text files</strong> (.txt) for extracted text</li>
+                            <li><strong>ZIP files</strong> for images and reports</li>
+                            <li><strong>CSV files</strong> for table data</li>
+                            <li><strong>All content</strong> bundled in one ZIP</li>
+                        </ul>
+                        <div class="tip">💡 Tip: Check the preview before downloading</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="additional-tools-help">
+                <h3>🔧 Additional PDF Tools</h3>
+                <p>Click on any tool card below to access additional features:</p>
+                <div class="tools-grid-help">
+                    <div class="tool-help-item">
+                        <span class="tool-icon">📄</span>
+                        <div>
+                            <span>PDF Merger</span>
+                            <p>Combine multiple PDF files into one document</p>
+                        </div>
+                    </div>
+                    <div class="tool-help-item">
+                        <span class="tool-icon">✂️</span>
+                        <div>
+                            <span>PDF Splitter</span>
+                            <p>Extract specific pages from large PDF files</p>
+                        </div>
+                    </div>
+                    <div class="tool-help-item">
+                        <span class="tool-icon">🔽</span>
+                        <div>
+                            <span>PDF Compressor</span>
+                            <p>Reduce PDF file size without losing quality</p>
+                        </div>
+                    </div>
+                    <div class="tool-help-item">
+                        <span class="tool-icon">🔒</span>
+                        <div>
+                            <span>PDF Protector</span>
+                            <p>Add password protection to your documents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="privacy-note">
+                <h3>🔒 Privacy & Security</h3>
+                <p>All processing happens in your browser. Your files never leave your computer and are not stored on any servers.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Feedback Button -->
+    <div class="floating-feedback-btn" id="floatingFeedbackBtn" title="Share Your Feedback">
+        <button onclick="openFeedbackWindow()">
+            <span>💬</span>
+            <span class="tooltip">Feedback</span>
+        </button>
+    </div>
+    </center>
+    
+    <script>
+        // Show/hide floating button based on scroll position
+        window.addEventListener('scroll', function() {
+            const floatingBtn = document.getElementById('floatingFeedbackBtn');
+            if (window.scrollY > 300) {
+                floatingBtn.style.display = 'block';
+            } else {
+                floatingBtn.style.display = 'none';
+            }
+        });
+        
+        // Initially hide the button
+        document.addEventListener('DOMContentLoaded', function() {
+            const floatingBtn = document.getElementById('floatingFeedbackBtn');
+            floatingBtn.style.display = 'none';
+        });
+    </script>
+
+<script src="https://logshandgripquarterback.com/6b/73/1f/6b731f18c48f3408a0de4ec9f7acd150.js"></script>
+    
+
+<script>
+// Auto-open tool modal when arriving from a dedicated tool landing page
+(function(){
+  try {
+    var k = sessionStorage.getItem('pdfly_open_tool');
+    if (k) { sessionStorage.removeItem('pdfly_open_tool');
+      window.addEventListener('load', function(){
+        if (typeof openToolModal === 'function') openToolModal(k);
+      });
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Admin Dashboard - User Feedback & Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cookie-feedback.min.css">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 10rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .form-group input {
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .admin-dashboard {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            display: none;
+        }
+        
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3498db;
+            margin: 0.5rem 0;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #7f8c8d;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: #3498db;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .feedback-list {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .feedback-item {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .user-info {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .feedback-date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .rating-display {
+            color: #f39c12;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        
+        .feedback-text {
+            color: #34495e;
+            line-height: 1.6;
+            margin: 0.5rem 0;
+        }
+        
+        .analytics-chart {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .export-btn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 1rem 0;
+            transition: all 0.3s;
+        }
+        
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #7f8c8d;
+        }
+        
+        .empty-state h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .logout-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            float: right;
+            margin-top: -2rem;
+        }
+        
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <h2>Admin Dashboard Access</h2>
+        <p>Please enter your credentials to access the admin dashboard</p>
+        
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter Password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="pin">PIN</label>
+                <input type="password" id="pin" placeholder="Enter PIN" required>
+            </div>
+            
+            <button type="submit" class="login-btn">Access Dashboard</button>
+            <div class="error-message" id="errorMessage">Invalid credentials. Please try again.</div>
+        </form>
+    </div>
+    
+    <div class="admin-dashboard" id="adminDashboard">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+        <div class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <p>User Feedback & Analytics Overview</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalFeedback">0</div>
+                <div class="stat-label">Total Feedback</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgRating">0.0</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">0</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="conversionRate">0%</div>
+                <div class="stat-label">Conversion Rate</div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('feedback')">Feedback</button>
+            <button class="tab" onclick="switchTab('analytics')">Analytics</button>
+            <button class="tab" onclick="switchTab('users')">User Insights</button>
+        </div>
+        
+        <div id="feedback-tab" class="tab-content active">
+            <div class="filter-controls">
+                <select class="filter-select" id="ratingFilter">
+                    <option value="">All Ratings</option>
+                    <option value="5">5 Stars</option>
+                    <option value="4">4 Stars</option>
+                    <option value="3">3 Stars</option>
+                    <option value="2">2 Stars</option>
+                    <option value="1">1 Star</option>
+                </select>
+                <select class="filter-select" id="dateFilter">
+                    <option value="">All Time</option>
+                    <option value="7">Last 7 Days</option>
+                    <option value="30">Last 30 Days</option>
+                    <option value="90">Last 90 Days</option>
+                </select>
+                <button class="export-btn" onclick="exportFeedback()">Export Feedback</button>
+            </div>
+            
+            <div class="feedback-list" id="feedbackList">
+                <div class="empty-state">
+                    <h3>No Feedback Yet</h3>
+                    <p>Feedback data will appear here once users submit their opinions.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="analytics-tab" class="tab-content">
+            <div class="analytics-chart">
+                <h3>User Engagement Over Time</h3>
+                <div class="chart-placeholder">
+                    Chart visualization would appear here
+                </div>
+            </div>
+            
+            <div class="analytics-chart">
+                <h3>Feature Usage Statistics</h3>
+                <div class="chart-placeholder">
+                    Feature usage data visualization
+                </div>
+            </div>
+        </div>
+        
+        <div id="users-tab" class="tab-content">
+            <div class="analytics-chart">
+                <h3>User Behavior Insights</h3>
+                <div class="chart-placeholder">
+                    User journey and behavior analysis
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication constants
+        const ADMIN_PASSWORD = 'Fg@112233';
+        const ADMIN_PIN = '11774422778';
+        
+        // Login form handling
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const pin = document.getElementById('pin').value;
+            
+            // Validate credentials
+            if (password === ADMIN_PASSWORD && pin === ADMIN_PIN) {
+                // Successful login
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                
+                // Store login status in session
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                
+                // Load dashboard data
+                loadFeedbackData();
+            } else {
+                // Failed login
+                document.getElementById('errorMessage').style.display = 'block';
+                
+                // Clear inputs
+                document.getElementById('password').value = '';
+                document.getElementById('pin').value = '';
+                
+                // Hide error message after delay
+                setTimeout(() => {
+                    document.getElementById('errorMessage').style.display = 'none';
+                }, 3000);
+            }
+        });
+        
+        // Check if user is already logged in
+        window.addEventListener('load', function() {
+            if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                loadFeedbackData();
+            }
+        });
+        
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to log out?')) {
+                sessionStorage.removeItem('adminLoggedIn');
+                document.getElementById('adminDashboard').style.display = 'none';
+                document.getElementById('loginContainer').style.display = 'block';
+                
+                // Clear form fields
+                document.getElementById('password').value = '';
+                document.getElementById('pin').value = '';
+            }
+        }
+
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Load and display feedback data
+        function loadFeedbackData() {
+            const feedbackHistory = JSON.parse(localStorage.getItem('feedbackHistory') || '[]');
+            const feedbackList = document.getElementById('feedbackList');
+            
+            if (feedbackHistory.length === 0) {
+                feedbackList.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Feedback Yet</h3>
+                        <p>Feedback data will appear here once users submit their opinions.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Calculate statistics
+            updateStatistics(feedbackHistory);
+            
+            // Display feedback items
+            let feedbackHTML = '';
+            feedbackHistory.reverse().forEach((feedback, index) => {
+                const rating = feedback.overallSatisfaction || 'N/A';
+                const date = new Date(feedback.timestamp).toLocaleDateString();
+                const email = feedback.email || 'Anonymous';
+                
+                feedbackHTML += `
+                    <div class="feedback-item">
+                        <div class="feedback-header">
+                            <div class="user-info">${email}</div>
+                            <div class="feedback-date">${date}</div>
+                        </div>
+                        <div class="rating-display">
+                            ${'★'.repeat(rating)}${'☆'.repeat(5-rating)} (${rating}/5)
+                        </div>
+                        ${feedback.improvementSuggestions ? `
+                            <div class="feedback-text">
+                                <strong>Suggestions:</strong> ${feedback.improvementSuggestions}
+                            </div>
+                        ` : ''}
+                        ${feedback.missingFeatures ? `
+                            <div class="feedback-text">
+                                <strong>Missing Features:</strong> ${feedback.missingFeatures}
+                            </div>
+                        ` : ''}
+                        ${feedback.userType ? `
+                            <div class="feedback-text">
+                                <strong>User Type:</strong> ${feedback.userType}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            feedbackList.innerHTML = feedbackHTML;
+        }
+
+        // Update dashboard statistics
+        function updateStatistics(feedbackHistory) {
+            // Total feedback count
+            document.getElementById('totalFeedback').textContent = feedbackHistory.length;
+            
+            // Average rating
+            const ratings = feedbackHistory
+                .map(f => parseInt(f.overallSatisfaction))
+                .filter(r => !isNaN(r));
+            
+            const avgRating = ratings.length > 0 ? 
+                (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1) : '0.0';
+            document.getElementById('avgRating').textContent = avgRating;
+            
+            // Active users (based on sessions)
+            const userEvents = JSON.parse(localStorage.getItem('userEvents') || '[]');
+            const uniqueSessions = [...new Set(userEvents.map(e => e.data.sessionId || e.sessionId))];
+            document.getElementById('totalUsers').textContent = uniqueSessions.length;
+            
+            // Conversion rate (feedback submissions vs page visits)
+            const pageViews = userEvents.filter(e => e.eventType === 'page_views').length;
+            const conversionRate = pageViews > 0 ? 
+                ((feedbackHistory.length / pageViews) * 100).toFixed(1) : '0';
+            document.getElementById('conversionRate').textContent = `${conversionRate}%`;
+        }
+
+        // Export feedback data
+        function exportFeedback() {
+            const feedbackHistory = JSON.parse(localStorage.getItem('feedbackHistory') || '[]');
+            
+            if (feedbackHistory.length === 0) {
+                alert('No feedback data to export');
+                return;
+            }
+            
+            // Convert to CSV format
+            const csvContent = convertToCSV(feedbackHistory);
+            
+            // Create download link
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `feedback_export_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Convert feedback data to CSV
+        function convertToCSV(feedbackArray) {
+            const headers = ['Date', 'Email', 'Overall Rating', 'Ease of Use', 'Feature Satisfaction', 'User Type', 'Usage Frequency', 'Suggestions', 'Missing Features'];
+            const rows = feedbackArray.map(feedback => [
+                new Date(feedback.timestamp).toLocaleString(),
+                feedback.email || 'Anonymous',
+                feedback.overallSatisfaction || '',
+                feedback.easeOfUse || '',
+                feedback.featureSatisfaction || '',
+                feedback.userType || '',
+                feedback.usageFrequency || '',
+                `"${feedback.improvementSuggestions || ''}"`,
+                `"${feedback.missingFeatures || ''}"`
+            ]);
+            
+            return [headers, ...rows].map(row => row.join(',')).join('\n');
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const ratingFilter = document.getElementById('ratingFilter').value;
+            const dateFilter = document.getElementById('dateFilter').value;
+            
+            // Filter logic would go here
+            console.log('Applying filters:', { ratingFilter, dateFilter });
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if already logged in
+            if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'block';
+                loadFeedbackData();
+            } else {
+                // Show login form
+                document.getElementById('loginContainer').style.display = 'block';
+                document.getElementById('adminDashboard').style.display = 'none';
+            }
+            
+            // Set up filter event listeners
+            document.getElementById('ratingFilter').addEventListener('change', applyFilters);
+            document.getElementById('dateFilter').addEventListener('change', applyFilters);
+            
+            // Refresh data periodically
+            setInterval(loadFeedbackData, 30000); // Refresh every 30 seconds
+        });
+    </script>
+</body>
+</html>

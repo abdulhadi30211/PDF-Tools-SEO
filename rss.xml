@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>PDFly Blog</title>
+    <description>Latest tips, tutorials, and news about PDF processing tools</description>
+    <link>https://pdf-extractor-tool.vercel.app/blog/</link>
+    <atom:link href="https://pdf-extractor-tool.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
+    <language>en-us</language>
+    <lastBuildDate>Thu, 10 Feb 2026 14:30:00 +0000</lastBuildDate>
+    <pubDate>Thu, 10 Feb 2026 14:30:00 +0000</pubDate>
+    <ttl>60</ttl>
+
+    <item>
+      <title>Academic Writing Tips for Students and Researchers</title>
+      <description>Essential academic writing tips for students and researchers. Learn how to structure papers, cite sources properly, and use PDF tools for research.</description>
+      <link>https://pdf-extractor-tool.vercel.app/blog/academic-writing-tips.html</link>
+      <guid isPermaLink="true">https://pdf-extractor-tool.vercel.app/blog/academic-writing-tips.html</guid>
+      <pubDate>Thu, 10 Feb 2026 14:30:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>Research Paper Writing Tips for Academic Success</title>
+      <description>Comprehensive guide to writing research papers. Learn effective research strategies, paper structure, and how to use PDF tools for academic research.</description>
+      <link>https://pdf-extractor-tool.vercel.app/blog/research-paper-tips.html</link>
+      <guid isPermaLink="true">https://pdf-extractor-tool.vercel.app/blog/research-paper-tips.html</guid>
+      <pubDate>Thu, 10 Feb 2026 14:00:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>PDF Text Image and Tables Extractor Online Free</title>
+      <description>Complete guide to PDF text image and tables extractor online free. Learn how to extract text, images, and tables from PDF files with browser-based tools.</description>
+      <link>https://pdf-extractor-tool.vercel.app/blog/pdf-text-image-and-tables-extractor-online-free.html</link>
+      <guid isPermaLink="true">https://pdf-extractor-tool.vercel.app/blog/pdf-text-image-and-tables-extractor-online-free.html</guid>
+      <pubDate>Wed, 07 Feb 2026 12:50:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>Extract Text from PDF Online Free</title>
+      <description>Learn how to extract text from PDF online free using browser-based tools. Step-by-step guide with best practices for students, researchers, and professionals.</description>
+      <link>https://pdf-extractor-tool.vercel.app/blog/extract-text-from-pdf-online-free.html</link>
+      <guid isPermaLink="true">https://pdf-extractor-tool.vercel.app/blog/extract-text-from-pdf-online-free.html</guid>
+      <pubDate>Wed, 07 Feb 2026 12:50:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>PDF Image Extractor Tool Guide</title>
+      <description>Learn how to use the best PDF image extractor tool to extract images from PDF online free. Step-by-step guide for students, researchers, and professionals.</description>
+      <link>https://pdf-extractor-tool.vercel.app/blog/pdf-image-extractor-tool.html</link>
+      <guid isPermaLink="true">https://pdf-extractor-tool.vercel.app/blog/pdf-image-extractor-tool.html</guid>
+      <pubDate>Wed, 07 Feb 2026 12:50:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

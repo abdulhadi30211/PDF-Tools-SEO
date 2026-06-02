@@ -1,0 +1,35 @@
+User-agent: *
+Allow: /
+Disallow: /*.md$
+Disallow: /*.map$
+Disallow: /*.log$
+Disallow: /.git/
+Disallow: /node_modules/
+Disallow: /temp/
+Disallow: /tmp/
+
+# Specific page exclusions
+Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /admin-dashboard.html
+Disallow: /seo-audit-report.html
+Disallow: /feedback.html
+Disallow: /wp-admin/
+
+# Sitemap location
+Sitemap: https://pdf-extractor-tool.vercel.app/sitemap.xml
+
+# Allow important resources
+Allow: /styles.css$
+Allow: /script.js$
+Allow: /logo.png$
+
+# Additional allowances
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /

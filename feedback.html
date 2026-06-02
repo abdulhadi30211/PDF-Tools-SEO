@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Feedback & Satisfaction Survey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cookie-feedback.min.css">
+    <style>
+        .feedback-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+        
+        .rating-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .star {
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .star:hover,
+        .star.active {
+            color: #ffd700;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .thank-you-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            color: #155724;
+        }
+        
+    </style>
+</head>
+<body>
+
+
+    <div class="feedback-container">
+        <h1>User Feedback & Satisfaction Survey</h1>
+        <p>We value your opinion! Please take a moment to share your experience with our PDF extraction tool.</p>
+        
+        <form class="feedback-form" id="feedbackForm">
+            <div class="form-group">
+                <label for="overallSatisfaction">Overall Satisfaction *</label>
+                <div class="rating-group">
+                    <span>1 Star</span>
+                    <div class="star-rating" id="overallRating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <span>5 Stars</span>
+                    <input type="hidden" id="overallSatisfaction" name="overallSatisfaction" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="easeOfUse">Ease of Use</label>
+                <select id="easeOfUse" name="easeOfUse">
+                    <option value="">Select rating</option>
+                    <option value="5">Excellent</option>
+                    <option value="4">Good</option>
+                    <option value="3">Average</option>
+                    <option value="2">Poor</option>
+                    <option value="1">Very Poor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="featureSatisfaction">Feature Satisfaction</label>
+                <select id="featureSatisfaction" name="featureSatisfaction">
+                    <option value="">Select rating</option>
+                    <option value="5">Excellent</option>
+                    <option value="4">Good</option>
+                    <option value="3">Average</option>
+                    <option value="2">Poor</option>
+                    <option value="1">Very Poor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Which features do you find most useful? (Check all that apply)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="textExtraction" name="usefulFeatures" value="textExtraction">
+                        <label for="textExtraction">Text Extraction</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="imageExtraction" name="usefulFeatures" value="imageExtraction">
+                        <label for="imageExtraction">Image Extraction</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="tableExtraction" name="usefulFeatures" value="tableExtraction">
+                        <label for="tableExtraction">Table Extraction</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="batchProcessing" name="usefulFeatures" value="batchProcessing">
+                        <label for="batchProcessing">Batch Processing</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="formatConversion" name="usefulFeatures" value="formatConversion">
+                        <label for="formatConversion">Format Conversion</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="missingFeatures">What features would you like to see added?</label>
+                <textarea id="missingFeatures" name="missingFeatures" rows="3" placeholder="Tell us what features you'd like to see..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="improvementSuggestions">Suggestions for improvement</label>
+                <textarea id="improvementSuggestions" name="improvementSuggestions" rows="3" placeholder="How can we make our tool better?"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="userType">What type of user are you?</label>
+                <select id="userType" name="userType">
+                    <option value="">Select user type</option>
+                    <option value="student">Student</option>
+                    <option value="professional">Professional</option>
+                    <option value="researcher">Researcher</option>
+                    <option value="business">Business Owner</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="usageFrequency">How often do you use our tool?</label>
+                <select id="usageFrequency" name="usageFrequency">
+                    <option value="">Select frequency</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="occasionally">Occasionally</option>
+                    <option value="firstTime">First time</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email (optional - for follow-up)</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com">
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+
+        <div class="thank-you-message" id="thankYouMessage">
+            <h2>Thank You!</h2>
+            <p>Your feedback has been submitted successfully. We appreciate your time and input.</p>
+            <p>We'll use your feedback to improve our service and better meet your needs.</p>
+        </div>
+    </div>
+
+    <script src="cookie-manager.js"></script>
+    <script>
+        // Star Rating System
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = this.getAttribute('data-rating');
+                document.getElementById('overallSatisfaction').value = rating;
+                
+                // Update star visuals
+                document.querySelectorAll('.star').forEach((s, index) => {
+                    if (index < rating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const rating = this.getAttribute('data-rating');
+                document.querySelectorAll('.star').forEach((s, index) => {
+                    if (index < rating) {
+                        s.style.color = '#ffd700';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseout', function() {
+                document.querySelectorAll('.star').forEach(s => {
+                    if (!s.classList.contains('active')) {
+                        s.style.color = '#ddd';
+                    }
+                });
+            });
+        });
+
+        // Form Submission
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const feedbackData = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (feedbackData[key]) {
+                    if (Array.isArray(feedbackData[key])) {
+                        feedbackData[key].push(value);
+                    } else {
+                        feedbackData[key] = [feedbackData[key], value];
+                    }
+                } else {
+                    feedbackData[key] = value;
+                }
+            }
+            
+            // Add timestamp and user session data
+            feedbackData.timestamp = new Date().toISOString();
+            feedbackData.userAgent = navigator.userAgent;
+            feedbackData.pageUrl = window.location.href;
+            
+            // Store feedback locally (in production, send to server)
+            const feedbackHistory = JSON.parse(localStorage.getItem('feedbackHistory') || '[]');
+            feedbackHistory.push(feedbackData);
+            localStorage.setItem('feedbackHistory', JSON.stringify(feedbackHistory));
+            
+            // Track feedback submission event
+            if (localStorage.getItem('analyticsCookies') === 'true') {
+                console.log('Feedback submitted:', feedbackData);
+                
+                // Dispatch custom event for cookie manager to track
+                const feedbackEvent = new CustomEvent('feedbackSubmitted', {
+                    detail: {
+                        feedback: feedbackData,
+                        timestamp: new Date().toISOString()
+                    }
+                });
+                document.dispatchEvent(feedbackEvent);
+            }
+            
+            // Show thank you message
+            document.getElementById('feedbackForm').style.display = 'none';
+            document.getElementById('thankYouMessage').style.display = 'block';
+            
+            // Auto-hide thank you message after 5 seconds
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 5000);
+        });
+
+        // Page load initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize cookie manager if it exists
+            if (window.cookieManager) {
+                window.cookieManager.checkCookieConsent();
+            }
+            
+            // Track page view for analytics
+            if (localStorage.getItem('analyticsCookies') === 'true') {
+                console.log('Feedback page viewed');
+                // Send page view to analytics
+            }
+        });
+    </script>
+</body>
+</html>

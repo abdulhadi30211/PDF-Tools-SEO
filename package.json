@@ -1,0 +1,12 @@
+{
+  "name": "pdf-toolkit-pro",
+  "version": "2.0.0",
+  "description": "A comprehensive client-side PDF toolkit that extracts text, images, and tables from multiple PDF files. Includes PDF merger, splitter, compressor, watermarker, encryptor, decryptor, rotator, and converters.",
+  "private": true,
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["pdf", "toolkit", "extractor", "merger", "splitter", "compressor", "watermarker", "encryptor", "decryptor", "rotator", "converter", "client-side", "pdf.js", "pdf-lib"],
+  "author": "PDFly Team",
+  "license": "MIT"
+}
